@@ -457,6 +457,29 @@ footer{margin-top:44px;background:var(--navy);color:#c8d4e8;padding:30px 0 calc(
   .node,.node-label,.wire{transition:none}
 }
 </style>
+
+<style>
+@media screen{
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #2580ed!important;outline-offset:3px;box-shadow:0 0 0 3px white!important}
+:where(button,a,label,select){touch-action:manipulation}
+:where(h2,h3,[id]):target{scroll-margin-top:88px}
+@media(max-width:680px){
+body input:not([type=range],[type=checkbox],[type=radio],[type=file],[type=color]),body textarea,body select{font-size:16px!important}
+:where(button,select,input[type=search]){min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+html,body{scroll-behavior:auto!important}
+*,*::before,*::after{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+}
+</style>
+<script>
+function catalogMatch(query,text){
+ const norm=value=>String(value).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+ const source=norm(text);
+ return query.trim().split(/\s+/).every(term=>source.includes(norm(term)));
+}
+</script>
 </head>
 <body>
 
@@ -481,7 +504,8 @@ footer{margin-top:44px;background:var(--navy);color:#c8d4e8;padding:30px 0 calc(
       <div>
         <span class="stamp">实验记录本</span>
         <h1>协议不用背，<br>看数据包<span class="hl">跑一遍</span>就懂了</h1>
-        <p class="lede">DNS 怎么查地址、TCP 怎么握手、HTTPS 怎么加密——点开任意一个实验，数据包会在客户端、DNS 与服务器之间来回跑，旁边的抓包表同步逐行亮起。考试、面试问到哪一步，停在哪一步慢慢看。</p>
+        <p class="lede">输入网址后，浏览器做了什么？先播放一次，再按「下一步」逐条查看模拟数据包，观察请求和响应怎样对应。</p>
+        <a href="#pickTitle" style="display:inline-block;padding:11px 18px;background:#f6d892;color:#152c50;border-radius:24px;font-weight:700;margin-bottom:12px">选择协议实验 ↓</a>
         <div class="hero-chips">
           <span class="chip"><b>6</b> 个协议实验</span>
           <span class="chip">可播放 / 单步 / 调速</span>
