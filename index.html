@@ -1331,7 +1331,7 @@ html body.glass.unified[data-site="shijuan"][data-site] > header:first-of-type n
  html body.glass.unified[data-site="word"][data-site] #cats button{min-height:37px!important;padding:5px 8px!important}
  html body.glass.unified[data-site="word"][data-site] #cats{gap:5px!important}
 }
-</style></head>
+</style><link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./icon192.png"><link rel="stylesheet" href="./ui.css"><script defer src="./app.js"></script></head>
 <body data-site="net" class="glass unified light">
 
 <header class="topbar">
@@ -1836,7 +1836,7 @@ $('stage').prepend(trail);
 function drawPacket(){
   const path=trail.firstChild;
   path.removeAttribute('d');
-  if(!reduced&&stepIdx>=0&&progress>0&&progress<1){
+  if(!reduced&&stepIdx>=0&&cur.steps[stepIdx].from!==cur.steps[stepIdx].to&&progress>0&&progress<1){
     const lost=cur.steps[stepIdx].lost, stop=lost?Math.min(progress,.58):progress;
     const begin=Math.max(0,progress-.2);
     if(begin<stop){
@@ -2189,7 +2189,7 @@ function renderDetail(){
     });
   });
 }
-function selectProtocol(id,scroll){
+function selectProtocol(id,scroll){window.dxVisit?.(id);
   var p=PROTOCOLS.filter(function(x){return x.id===id;})[0];
   if(!p) return;
   cur=p; playing=false; single=false; stepIdx=-1; progress=0; phase="idle";
