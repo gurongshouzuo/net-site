@@ -1482,6 +1482,9 @@ body:not(#lg-a):not(#lg-b) *:not(code):not(pre):not(kbd):not(.mono):not(svg):not
     -webkit-backdrop-filter:none;backdrop-filter:none}
   body:not(#lg-a):not(#lg-b) :is(h1,h2,h3,h4,p,li,td,th,label,small,a){color:#000!important;text-shadow:none}
 }
+/* 对比度修复 net：开始实验按钮粉紫渐变白字（覆盖内联黄底） */
+body:not(#lg-a):not(#lg-b) a[href="#pickTitle"]{background:linear-gradient(100deg,#F09BB0,#C86DD7 55%,#7B6DFF)!important;color:#FFF7F9!important;border:1px solid rgba(255,255,255,.45)!important;box-shadow:0 14px 34px rgba(200,109,215,.45),inset 0 1px 0 rgba(255,255,255,.5)!important}
+
 </style>
 </head>
 <body data-site="net" class="glass unified light">
